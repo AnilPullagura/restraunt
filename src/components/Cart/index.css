@@ -1,0 +1,41 @@
+.cart-item img {
+  height: 100px;
+  width: 100px;
+}
+.cart-item h1 {
+  font-size: 16px;
+}
+.cart-item p {
+  font-size: 14px;
+}
+.cart-item button {
+  border: none;
+  outline: none;
+  border-radius: 10px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.carts {
+  list-style-type: none;
+  margin-left: -40px;
+}
+.remove-all {
+  background-color: orange;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  outline: none;
+  color: white;
+}
+
+.remove-btn {
+  background-color: red;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}

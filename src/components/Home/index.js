@@ -1,9 +1,10 @@
 import {useState, useContext, useEffect} from 'react'
 import Loader from 'react-loader-spinner'
-import {IoIosCart} from 'react-icons/io'
+
 import CartContext from '../CartContext'
 import TabItem from '../TabItem'
 import DishItem from '../DishItem'
+import Header from '../Header'
 import './index.css'
 
 const apiConstants = {
@@ -37,6 +38,7 @@ const Home = () => {
         dishName: eachDish.dish_name,
         dishPrice: eachDish.dish_price,
         addOn: eachDish.addonCat,
+        quantity: 1,
       })),
     }))
     return updateTab
@@ -106,16 +108,8 @@ const Home = () => {
 
   return (
     <div>
-      <div className="header">
-        <h1>{restaurantName}</h1>
-        <div className="cart-symbol">
-          <p className="my-order">My Orders</p>
-          <div className="cart">
-            <IoIosCart className="cart-icon" />
-            <p className="count">{count}</p>
-          </div>
-        </div>
-      </div>
+      <Header name={restaurantName} />
+      <h1>{restaurantName}</h1>
       <ul className="tab-list">
         {tabList.map(each => (
           <TabItem

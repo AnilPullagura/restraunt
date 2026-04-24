@@ -1,0 +1,11 @@
+.nav-item {
+  color: black;
+  text-decoration: none;
+}
+.active {
+  color: skyblue;
+}
+.header nav {
+  display: flex;
+  gap: 10px;
+}

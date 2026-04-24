@@ -1,14 +1,14 @@
 import {useState, useContext} from 'react'
-
 import CartContext from '../CartContext'
 
 import './index.css'
 
 const DishItem = props => {
-  const [count, setCount] = useState(0)
-  const {onSetItem, onRemoveItem} = useContext(CartContext)
+  const [quantity, setQuantity] = useState(0)
+  const {addCartItem} = useContext(CartContext)
   const {details} = props
   const {
+    dishId,
     availability,
     calories,
     dishCurrency,
@@ -19,31 +19,13 @@ const DishItem = props => {
     addOn,
   } = details
 
-  const addItem = () => {
-    onSetItem(details)
-    setCount(prevState => prevState + 1)
+  const onIncrement = () => setQuantity(prev => prev + 1)
+  const onDecrement = () => setQuantity(prev => (prev > 0 ? prev - 1 : 0))
+
+  const onAddBtnClick = () => {
+    addCartItem({...details, quantity})
   }
 
-  const removeItem = () => {
-    onRemoveItem(details)
-    if (count > 0) {
-      setCount(prev => prev - 1)
-    } else {
-      setCount(0)
-    }
-  }
-
-  const renderAddCart = () => (
-    <div className="cart-box">
-      <button onClick={removeItem} className="remove" type="button">
-        -
-      </button>
-      <p>{count}</p>
-      <button onClick={addItem} className="add" type="button">
-        +
-      </button>
-    </div>
-  )
   return (
     <li className="item">
       <div className="name-box">
@@ -52,22 +34,40 @@ const DishItem = props => {
           {dishCurrency} {dishPrice}
         </p>
         <p className="discription">{discription}</p>
+
         {availability ? (
-          renderAddCart()
+          <div className="cart-box-container">
+            <div className="quantity-control">
+              <button onClick={onDecrement} className="remove" type="button">
+                -
+              </button>
+              <p>{quantity}</p>
+              <button onClick={onIncrement} className="add" type="button">
+                +
+              </button>
+            </div>
+
+            {availability && (
+              <button
+                className="add-cart"
+                type="button"
+                onClick={onAddBtnClick}
+              >
+                ADD TO CART
+              </button>
+            )}
+          </div>
         ) : (
           <p className="not-available">Not Available</p>
         )}
-        {addOn.length > 0 ? (
-          <p className="custom">Customizations available</p>
-        ) : (
-          ''
-        )}
+
+        {addOn.length > 0 && <p className="custom">Customizations available</p>}
       </div>
 
       <p className="calories">{calories} calories</p>
-
       <img className="dish-image" src={dishImage} alt={dishName} />
     </li>
   )
 }
+
 export default DishItem
